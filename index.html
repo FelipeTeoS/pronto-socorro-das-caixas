@@ -2,41 +2,151 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <!-- =====================================================================
-       SEO LOCAL E OPEN GRAPH
-       Substitua [CIDADE_E_REGIAO] pelo nome da sua cidade/região antes de publicar.
+       SEO LOCAL, CANONICAL, OPEN GRAPH E TWITTER CARDS
+       1. Substitua [CIDADE_E_REGIAO] pelo nome real da sua cidade/região.
+       2. Se conectar um domínio próprio (.com.br), atualize a URL em
+          canonical, og:url, og:image, twitter:image, robots.txt e sitemap.xml.
        ===================================================================== -->
-  <title>Pronto-Socorro das Caixas | Limpeza e Higienização de Caixa d'Água em [CIDADE_E_REGIAO]</title>
-  <meta name="description" content="Pronto-Socorro das Caixas: limpeza, escovação e higienização técnica de caixas d'água e cisternas em [CIDADE_E_REGIAO]. Avaliação gratuita! Chame no WhatsApp (15) 99671-3303.">
-  <meta name="robots" content="index, follow">
+  <title>Limpeza de Caixa d'Água em [CIDADE_E_REGIAO] | Pronto-Socorro das Caixas</title>
+  <meta name="description" content="Limpeza, lavagem e higienização técnica de caixa d'água e cisterna em [CIDADE_E_REGIAO]. Avaliação gratuita e orçamento rápido no WhatsApp (15) 99671-3303.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#00449E">
+  <meta name="format-detection" content="telephone=yes">
+  <link rel="canonical" href="https://pronto-socorro-das-caixas.vercel.app/">
 
-  <!-- Open Graph (compartilhamento no WhatsApp, Facebook e redes sociais) -->
+  <!-- Open Graph (prévia rica no WhatsApp, Facebook e Google Discover) -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Pronto-Socorro das Caixas — Limpeza de Caixa d'Água em [CIDADE_E_REGIAO]">
-  <meta property="og:description" content="Água limpa, saúde garantida! Faça o diagnóstico rápido da sua caixa d'água e peça orçamento gratuito no WhatsApp (15) 99671-3303.">
-  <!-- Opcional: descomente e adicione a URL completa da imagem de capa (1200x630px) -->
-  <!-- <meta property="og:image" content="https://seusite.com.br/assets/og-cover.jpg"> -->
+  <meta property="og:site_name" content="Pronto-Socorro das Caixas">
+  <meta property="og:url" content="https://pronto-socorro-das-caixas.vercel.app/">
+  <meta property="og:title" content="Limpeza de Caixa d'Água em [CIDADE_E_REGIAO] | Pronto-Socorro das Caixas">
+  <meta property="og:description" content="Água limpa, saúde garantida! Faça o diagnóstico rápido da sua caixa d'água e peça avaliação gratuita pelo WhatsApp (15) 99671-3303.">
+  <meta property="og:image" content="https://pronto-socorro-das-caixas.vercel.app/assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Caixas d'água higienizadas pela Pronto-Socorro das Caixas">
 
-  <!-- Favicon em SVG inline (carregamento instantâneo em 4G) -->
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Limpeza de Caixa d'Água em [CIDADE_E_REGIAO] | Pronto-Socorro das Caixas">
+  <meta name="twitter:description" content="Higienização e desinfecção de caixas d'água e cisternas com avaliação gratuita. WhatsApp: (15) 99671-3303.">
+  <meta name="twitter:image" content="https://pronto-socorro-das-caixas.vercel.app/assets/og-cover.jpg">
+
+  <!-- Favicon em SVG inline + preload da logo otimizada (LCP rápido em 4G) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2300449E'/%3E%3Cpath d='M16 7.5C16 7.5 10 14.3 10 18.6a6 6 0 0 0 12 0C22 14.3 16 7.5 16 7.5Z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="assets/logo-badge.jpg">
 
   <link rel="stylesheet" href="styles.css">
 
-  <!-- Dados estruturados (SEO Local) -->
+  <!-- Dados estruturados completos (LocalBusiness + Catálogo de Serviços + FAQPage) -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "HomeAndConstructionBusiness",
-      "name": "Pronto-Socorro das Caixas",
-      "description": "Serviço profissional de limpeza e higienização de caixas d'água e cisternas em [CIDADE_E_REGIAO]. Água limpa, saúde garantida.",
-      "areaServed": "[CIDADE_E_REGIAO]",
-      "telephone": "+55 15 99671-3303",
-      "email": "[EMAIL_CONTATO]",
-      "openingHours": "[HORARIO_ATENDIMENTO]"
+      "@graph": [
+        {
+          "@type": ["HomeAndConstructionBusiness", "LocalBusiness"],
+          "@id": "https://pronto-socorro-das-caixas.vercel.app/#empresa",
+          "name": "Pronto-Socorro das Caixas",
+          "description": "Serviço especializado de limpeza, lavagem, escovação e higienização de caixas d'água e cisternas em [CIDADE_E_REGIAO]. Atendimento para residências, comércios, escolas, empresas e condomínios.",
+          "url": "https://pronto-socorro-das-caixas.vercel.app/",
+          "logo": "https://pronto-socorro-das-caixas.vercel.app/assets/logo-badge.jpg",
+          "image": "https://pronto-socorro-das-caixas.vercel.app/assets/og-cover.jpg",
+          "telephone": "+55-15-99671-3303",
+          "email": "[EMAIL_CONTATO]",
+          "areaServed": {
+            "@type": "Place",
+            "name": "[CIDADE_E_REGIAO]"
+          },
+          "openingHours": "[HORARIO_ATENDIMENTO]",
+          "priceRange": "$$",
+          "currenciesAccepted": "BRL",
+          "paymentAccepted": "Pix, Dinheiro, Cartão de Débito, Cartão de Crédito",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+55-15-99671-3303",
+            "contactType": "sales",
+            "areaServed": "BR",
+            "availableLanguage": "Portuguese"
+          },
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Serviços de Limpeza e Higienização de Caixa d'Água",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Limpeza e higienização de caixa d'água residencial (500L a 2.000L+)"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Limpeza de reservatórios para comércios, empresas e escolas"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Limpeza e desinfecção de cisternas e reservatórios de condomínios"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://pronto-socorro-das-caixas.vercel.app/#website",
+          "url": "https://pronto-socorro-das-caixas.vercel.app/",
+          "name": "Pronto-Socorro das Caixas",
+          "inLanguage": "pt-BR",
+          "publisher": {
+            "@id": "https://pronto-socorro-das-caixas.vercel.app/#empresa"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Preciso esvaziar a caixa antes da visita?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Não é obrigatório, pois fazemos o esgotamento no momento do serviço. Se puder fechar o registro algumas horas antes e usar a água normalmente, evita desperdício e agiliza ainda mais o atendimento."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Quanto tempo leva o serviço de limpeza de caixa d'água?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Para caixas residenciais de 500L a 1.000L, o procedimento leva em média de 1 hora a 2 horas, variando conforme o acesso e o acúmulo de sujeira. Em cisternas e condomínios, informamos o tempo estimado no orçamento."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "De quanto em quanto tempo devo limpar a caixa d'água?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A recomendação padrão é realizar a limpeza e desinfecção a cada 6 meses, ou imediatamente caso note alteração na cor, cheiro, gosto da água ou problemas na vedação da tampa."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Quais formas de pagamento são aceitas?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Aceitamos Pix, dinheiro e cartão (débito ou crédito). O pagamento é feito ao final do serviço, após a conferência do reservatório limpo."
+              }
+            }
+          ]
+        }
+      ]
     }
   </script>
 </head>
@@ -96,7 +206,7 @@
     <div class="container header-inner">
       <a href="#topo" class="brand" aria-label="Pronto-Socorro das Caixas — Página inicial">
         <span class="brand-logo-wrap">
-          <img src="assets/logo.jpg" alt="Logo Pronto-Socorro das Caixas" class="brand-logo" width="40" height="40">
+          <img src="assets/logo-badge.jpg" alt="Logo Pronto-Socorro das Caixas" class="brand-logo" width="40" height="40" fetchpriority="high" decoding="async">
         </span>
         <span class="brand-text">
           <span class="brand-name" data-config="nome">Pronto-Socorro das Caixas</span>
@@ -135,15 +245,15 @@
         <div class="hero-content">
           <p class="eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            Água limpa, saúde garantida em <span data-config="cidadeRegiao">[CIDADE_E_REGIAO]</span>
+            Avaliação gratuita • Água limpa, saúde garantida
           </p>
 
-          <h1 id="hero-titulo">Limpeza e higienização de caixa d'água com <span class="text-gold">avaliação gratuita</span></h1>
+          <h1 id="hero-titulo">Limpeza e higienização de caixa d'água em <span class="text-gold" data-config="cidadeRegiao">[CIDADE_E_REGIAO]</span></h1>
 
           <p class="hero-subtitle">
-            Eliminamos sujeiras, lodo, bactérias e impurezas do seu reservatório em
+            Lavagem, escovação técnica e desinfecção completa de caixas d'água e cisternas em
             <strong data-config="cidadeRegiao">[CIDADE_E_REGIAO]</strong>.
-            Cuidar da sua caixa d'água é cuidar da saúde da sua família ou do seu negócio.
+            Eliminamos barro, lodo, bactérias e impurezas para proteger sua família ou seu negócio.
           </p>
 
           <div class="hero-actions">
@@ -153,22 +263,22 @@
               data-whatsapp-link
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Chamar no WhatsApp para avaliação gratuita e orçamento"
+              aria-label="Pedir orçamento grátis pelo WhatsApp (15) 99671-3303"
             >
               <svg class="icon-wa" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.87 9.87 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.91-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.89-9.9 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
               </svg>
-              <span>Chamar no WhatsApp — (15) 99671-3303</span>
+              <span>Orçamento grátis no WhatsApp</span>
             </a>
             <a href="#ferramentas" class="btn btn-outline-light btn-lg">
-              Verificar se minha caixa precisa de limpeza
+              Verificar se preciso limpar agora
             </a>
           </div>
 
           <ul class="hero-trust-list" aria-label="Informações rápidas">
             <li>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Avaliação gratuita pelo WhatsApp</span>
+              <span>WhatsApp: <strong data-config="telefoneFormatado">(15) 99671-3303</strong> (<span data-config="responsavel">Felipe</span>)</span>
             </li>
             <li>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
@@ -179,7 +289,7 @@
 
         <aside class="hero-card" aria-label="Alerta sanitário e identidade">
           <div class="hero-card-top">
-            <img src="assets/logo.jpg" alt="Selo Pronto-Socorro das Caixas" class="hero-card-logo" width="64" height="64">
+            <img src="assets/logo-badge.jpg" alt="Selo Pronto-Socorro das Caixas" class="hero-card-logo" width="60" height="60" fetchpriority="high" decoding="async">
             <div>
               <span class="hero-card-badge">Recomendação sanitária</span>
               <h2>Higienize a cada 6 meses</h2>
@@ -525,7 +635,10 @@
                 src="assets/depois-1.jpg"
                 alt="Interior da caixa d'água azul totalmente limpa e higienizada depois do serviço"
                 class="ba-photo"
+                width="720"
+                height="1600"
                 loading="lazy"
+                decoding="async"
               >
               <span class="ba-badge ba-badge-after" aria-hidden="true">Depois</span>
             </div>
@@ -536,7 +649,10 @@
                 src="assets/antes-1.jpg"
                 alt="Interior da mesma caixa d'água azul com água turva e sedimentos no fundo antes da limpeza"
                 class="ba-photo"
+                width="720"
+                height="1600"
                 loading="lazy"
+                decoding="async"
               >
               <span class="ba-badge ba-badge-before" aria-hidden="true">Antes</span>
             </div>
@@ -569,21 +685,28 @@
           <div class="gallery-grid" aria-label="Registros reais de serviços executados">
             <figure class="gallery-card">
               <div class="gallery-media">
-                <img src="assets/galeria-sujeira.jpg" alt="Acúmulo espesso de lodo e barro no fundo de caixa d'água de 1.000L antes da limpeza" class="crop-no-watermark" loading="lazy">
+                <img src="assets/galeria-sujeira.jpg" alt="Acúmulo espesso de lodo e barro no fundo de caixa d'água de 1.000L antes da limpeza" class="crop-no-watermark" width="720" height="1600" loading="lazy" decoding="async">
               </div>
               <figcaption>Barro e lodo acumulados no fundo de caixa de 1.000L antes da limpeza.</figcaption>
             </figure>
 
             <figure class="gallery-card">
               <div class="gallery-media">
-                <img src="assets/galeria-cloro.jpg" alt="Desinfecção de caixa d'água com água sanitária com cloro ativo" class="crop-no-watermark" loading="lazy">
+                <img src="assets/galeria-cloro.jpg" alt="Desinfecção de caixa d'água com água sanitária com cloro ativo" class="crop-no-watermark" width="720" height="1600" loading="lazy" decoding="async">
               </div>
               <figcaption>Desinfecção com cloro ativo na dosagem segura para o reservatório.</figcaption>
             </figure>
 
             <figure class="gallery-card">
               <div class="gallery-media">
-                <img src="assets/galeria-caixas.jpg" alt="Duas caixas d'água azuis higienizadas e tampadas corretamente" loading="lazy">
+                <img src="assets/galeria-limpa.jpg" alt="Paredes e fundo de caixa d'água azul completamente higienizados após escovação e enxágue" class="crop-no-watermark" width="720" height="1600" loading="lazy" decoding="async">
+              </div>
+              <figcaption>Paredes e fundo totalmente limpos e prontos para abastecimento seguro.</figcaption>
+            </figure>
+
+            <figure class="gallery-card">
+              <div class="gallery-media">
+                <img src="assets/galeria-caixas.jpg" alt="Duas caixas d'água azuis higienizadas e tampadas corretamente" width="1599" height="899" loading="lazy" decoding="async">
               </div>
               <figcaption>Atendimento a reservatórios múltiplos com fechamento e vedação conferidos.</figcaption>
             </figure>
@@ -841,7 +964,7 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <div class="footer-brand-row">
-          <img src="assets/logo.jpg" alt="Logo Pronto-Socorro das Caixas" class="footer-logo" width="48" height="48">
+          <img src="assets/logo-badge.jpg" alt="Logo Pronto-Socorro das Caixas" class="footer-logo" width="46" height="46" loading="lazy" decoding="async">
           <p class="footer-title" data-config="nome">Pronto-Socorro das Caixas</p>
         </div>
         <p class="footer-desc">

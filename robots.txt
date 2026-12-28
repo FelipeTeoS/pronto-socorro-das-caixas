@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Atualize a URL abaixo caso conecte um dominio proprio (.com.br) na Vercel
+Sitemap: https://pronto-socorro-das-caixas.vercel.app/sitemap.xml
