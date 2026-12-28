@@ -93,17 +93,20 @@
   }
 
   /* ========================================================================
-     2. Ferramenta 1 — Diagnóstico / Calculadora de Limpeza
+     2. Ferramenta Unificada: Diagnóstico + Pré-Orçamento Rápido
      ======================================================================== */
-  function initDiagnostico() {
-    var form = document.getElementById("form-diagnostico");
+  function initFerramentaUnificada() {
+    var form = document.getElementById("form-ferramenta");
     var resultBox = document.getElementById("diagnostico-resultado");
     var badgeEl = document.getElementById("diag-badge");
     var titleEl = document.getElementById("diag-titulo");
     var textEl = document.getElementById("diag-texto");
-    var waBtn = document.getElementById("diag-whatsapp-btn");
+    var previewEl = document.getElementById("quote-preview-text");
+    var bairroInput = document.getElementById("input-bairro");
+    var waBtn = document.getElementById("btn-ferramenta-wa");
+    var waLabel = document.getElementById("btn-ferramenta-label");
 
-    if (!form || !resultBox || !badgeEl || !titleEl || !textEl || !waBtn) {
+    if (!form || !resultBox || !badgeEl || !titleEl || !textEl || !previewEl || !waBtn || !waLabel) {
       return;
     }
 
@@ -114,13 +117,19 @@
       nao_lembro: "Não lembro"
     };
 
-    function evaluate() {
+    function updateAll() {
       var tempoInput = form.querySelector('input[name="ultimaLimpeza"]:checked');
       var imovelInput = form.querySelector('input[name="tipoImovel"]:checked');
+      var qtdInput = form.querySelector('input[name="qtdCaixas"]:checked');
+      var capInput = form.querySelector('input[name="capacidade"]:checked');
       var sinalInputs = form.querySelectorAll('input[name="sinais"]:checked');
 
       var tempo = tempoInput ? tempoInput.value : "menos_6m";
       var imovel = imovelInput ? imovelInput.value : "Residência";
+      var qtd = qtdInput ? qtdInput.value : "1 caixa";
+      var cap = capInput ? capInput.value : "1.000L";
+      var bairro = bairroInput ? bairroInput.value.trim() : "";
+
       var sinais = [];
       sinalInputs.forEach(function (input) {
         sinais.push(input.value);
@@ -130,12 +139,8 @@
       var badge = "Em dia";
       var titulo = "Sua caixa parece estar dentro do prazo";
       var texto =
-        "A recomendação padrão é higienizar a cada 6 meses. Como a última limpeza foi recente e você não marcou sinais de alteração, basta agendar a próxima revisão ao completar o semestre.";
+        "A recomendação padrão é higienizar a cada 6 meses. Como a última limpeza foi recente e você não marcou sinais de alteração, basta programar a próxima revisão ao completar o semestre.";
 
-      // Regras de decisão:
-      // - Qualquer sinal de alteração OU mais de 1 ano OU não lembra => Vermelho (limpeza imediata)
-      // - Entre 6 e 12 meses sem sinais => Amarelo (atenção: prazo vencido, agendar em breve)
-      //   (Para Comércio/Escola ou Condomínio com >6 meses, reforça atenção/urgência sanitária)
       if (sinais.length > 0) {
         status = "urgent";
         badge = "Limpeza imediata";
@@ -143,13 +148,13 @@
         texto =
           "Os sinais marcados (" +
           sinais.join(", ").toLowerCase() +
-          ") indicam possível acúmulo de sedimentos, biofilme ou falha na vedação. Mesmo que a última limpeza tenha sido recente, o ideal é inspecionar e higienizar imediatamente.";
+          ") indicam possível acúmulo de sedimentos, lodo ou falha na vedação. O ideal é inspecionar e higienizar imediatamente.";
       } else if (tempo === "mais_1a" || tempo === "nao_lembro") {
         status = "urgent";
         badge = "Limpeza vencida";
         titulo = "Recomendação de limpeza imediata";
         texto =
-          "O intervalo recomendado é de 6 meses. Após mais de 1 ano (ou sem registro da última limpeza), o fundo do reservatório acumula barro e limo que comprometem a qualidade da água em " +
+          "O intervalo recomendado é de 6 meses. Após mais de 1 ano (ou sem registro da última limpeza), o reservatório acumula barro e limo que comprometem a qualidade da água em " +
           imovel.toLowerCase() +
           ".";
       } else if (tempo === "6_a_12m") {
@@ -159,9 +164,9 @@
         texto =
           "A recomendação padrão é limpar a cada 6 meses" +
           (imovel !== "Residência"
-            ? " — especialmente importante para " + imovel.toLowerCase() + " devido ao maior volume de uso"
+            ? " — especialmente importante para " + imovel.toLowerCase() + " pelo maior volume de uso"
             : "") +
-          ". Vale programar a higienização nos próximos dias para evitar acúmulo de sujeira.";
+          ". Vale programar a higienização nos próximos dias para manter a água limpa.";
       }
 
       resultBox.classList.remove("status-ok", "status-warn", "status-urgent");
@@ -170,69 +175,37 @@
       titleEl.textContent = titulo;
       textEl.textContent = texto;
 
-      if (status === "warn" || status === "urgent") {
-        var linhas = [
-          "Olá! Fiz o diagnóstico de limpeza no site e gostaria de um orçamento:",
-          "- Status: " + badge,
-          "- Última limpeza: " + (tempoLabels[tempo] || tempo),
-          "- Tipo de imóvel: " + imovel,
-          "- Sinais notados: " + (sinais.length > 0 ? sinais.join(", ") : "Nenhum")
-        ];
-        waBtn.setAttribute("href", buildWhatsAppUrl(config.whatsappNumero, linhas.join("\n")));
-        waBtn.hidden = false;
-      } else {
-        waBtn.hidden = true;
-      }
-    }
-
-    form.addEventListener("change", evaluate);
-    evaluate();
-  }
-
-  /* ========================================================================
-     3. Ferramenta 2 — Monte seu Pré-Orçamento Rápido
-     ======================================================================== */
-  function initPreOrcamento() {
-    var form = document.getElementById("form-pre-orcamento");
-    var bairroInput = document.getElementById("input-bairro");
-    var previewEl = document.getElementById("quote-preview-text");
-    var waBtn = document.getElementById("btn-pre-orcamento-wa");
-
-    if (!form || !previewEl || !waBtn) {
-      return;
-    }
-
-    function updateQuote() {
-      var qtdInput = form.querySelector('input[name="qtdCaixas"]:checked');
-      var capInput = form.querySelector('input[name="capacidade"]:checked');
-
-      var qtd = qtdInput ? qtdInput.value : "1 caixa";
-      var cap = capInput ? capInput.value : "1.000L";
-      var bairro = bairroInput ? bairroInput.value.trim() : "";
-
       previewEl.textContent =
-        qtd + " • " + cap + " • Bairro: " + (bairro || "a informar");
+        imovel + " • " + qtd + " • " + cap + " • Bairro: " + (bairro || "a informar");
+
+      waLabel.textContent =
+        status === "ok"
+          ? "Agendar revisão ou pedir orçamento"
+          : "Enviar diagnóstico e pedir orçamento";
 
       var linhas = [
-        "Olá! Gostaria de pedir um orçamento exato para limpeza de caixa d'água:",
+        "Olá " + (config.responsavel || "Felipe") + "! Fiz o diagnóstico no site da " + (config.nome || "Pronto-Socorro das Caixas") + " e gostaria de um orçamento:",
+        "- Status: " + badge,
+        "- Última limpeza: " + (tempoLabels[tempo] || tempo),
+        "- Tipo de imóvel: " + imovel,
         "- Quantidade: " + qtd,
         "- Capacidade aproximada: " + cap,
-        "- Bairro: " + (bairro || "Não informado"),
-        "- Região: " + (config.cidadeRegiao || "[CIDADE_E_REGIAO]")
+        "- Sinais notados: " + (sinais.length > 0 ? sinais.join(", ") : "Nenhum"),
+        "- Bairro: " + (bairro || "Não informado")
       ];
 
       waBtn.setAttribute("href", buildWhatsAppUrl(config.whatsappNumero, linhas.join("\n")));
     }
 
-    form.addEventListener("change", updateQuote);
+    form.addEventListener("change", updateAll);
     if (bairroInput) {
-      bairroInput.addEventListener("input", updateQuote);
+      bairroInput.addEventListener("input", updateAll);
     }
-    updateQuote();
+    updateAll();
   }
 
   /* ========================================================================
-     4. Slider Interativo de Antes e Depois (Mouse, Toque e Teclado)
+     3. Slider Interativo de Antes e Depois (Mouse, Toque e Teclado)
      ======================================================================== */
   function initBeforeAfterSliders() {
     var sliders = document.querySelectorAll("[data-ba-slider]");
@@ -253,7 +226,7 @@
   }
 
   /* ========================================================================
-     5. FAQ em Accordion Acessível
+     4. FAQ em Accordion Acessível
      ======================================================================== */
   function initAccordion() {
     var accordion = document.querySelector("[data-accordion]");
@@ -292,8 +265,7 @@
   }
 
   applyConfig();
-  initDiagnostico();
-  initPreOrcamento();
+  initFerramentaUnificada();
   initBeforeAfterSliders();
   initAccordion();
 })();

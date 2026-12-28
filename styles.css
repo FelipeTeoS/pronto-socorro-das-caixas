@@ -533,39 +533,34 @@ a {
 }
 
 /* ==========================================================================
-   3. Ferramentas Interativas (Diagnóstico + Pré-Orçamento)
+   3. Ferramenta Única: Diagnóstico + Pré-Orçamento Rápido
    ========================================================================== */
-.tools-grid {
+.tool-shell {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--royal);
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
+  box-shadow: var(--shadow-md);
   display: grid;
   gap: 24px;
   align-items: start;
 }
 
-.tool-card {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 24px 20px;
-  box-shadow: var(--shadow-sm);
+.form-row-split {
+  display: grid;
+  gap: 18px;
 }
 
-.tool-header {
-  margin-bottom: 20px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--border);
+.tool-summary-panel {
+  display: grid;
+  gap: 14px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
 }
 
-.tool-tag {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--royal);
-  background-color: var(--blue-soft);
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  margin-bottom: 8px;
+.tool-summary-panel .diag-result {
+  margin-top: 0;
 }
 
 .tool-tag-red {
@@ -1154,49 +1149,146 @@ a {
   color: var(--text-muted);
 }
 
-/* Banner Indique e Ganhe (Renda Extra) */
-.referral-banner {
-  background: linear-gradient(145deg, var(--navy) 0%, var(--royal) 100%);
+/* Card Completo: Programa de Comissão / Renda Extra */
+.referral-card {
+  background: linear-gradient(150deg, var(--navy-dark) 0%, var(--navy) 55%, var(--royal) 100%);
   color: #FFFFFF;
   border-radius: var(--radius-lg);
-  border-left: 5px solid var(--gold);
-  padding: 28px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  align-items: flex-start;
+  border-top: 4px solid var(--gold);
+  padding: 28px 20px;
   box-shadow: var(--shadow-md);
   scroll-margin-top: var(--header-height);
 }
 
+.referral-top {
+  max-width: 66ch;
+  margin-bottom: 24px;
+}
+
 .referral-badge {
   display: inline-block;
-  padding: 4px 10px;
-  margin-bottom: 10px;
+  padding: 5px 12px;
+  margin-bottom: 12px;
   border-radius: var(--radius-pill);
   background-color: var(--red);
   color: #FFFFFF;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
 
-.referral-banner h3 {
-  font-size: 1.35rem;
+.referral-card h3 {
+  font-size: clamp(1.45rem, 4.5vw, 2rem);
   font-weight: 800;
-  line-height: 1.25;
-  margin-bottom: 8px;
+  line-height: 1.18;
+  margin-bottom: 10px;
 }
 
-.referral-banner p {
+.referral-lead {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #E3EFFC;
+}
+
+.referral-body {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+}
+
+.referral-steps-box {
+  background-color: #FFFFFF;
+  color: var(--text);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+
+.referral-steps-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--red);
+  margin-bottom: 14px;
+}
+
+.referral-steps {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.referral-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-tinted);
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+
+.referral-steps li.referral-step-highlight {
+  background-color: #FFF4BF;
+  border: 1px solid var(--gold);
+  color: var(--gold-text);
+}
+
+.referral-check {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: var(--whatsapp);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.referral-note {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--blue-soft);
+  border-left: 3px solid var(--royal);
+  font-size: 0.9rem;
+  color: var(--navy);
+  line-height: 1.5;
+}
+
+.referral-cta-box {
+  background-color: rgba(5, 26, 56, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-md);
+  padding: 22px 20px;
+  display: grid;
+  gap: 14px;
+}
+
+.referral-cta-kicker {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--gold);
+  line-height: 1.3;
+}
+
+.referral-cta-text {
   font-size: 0.95rem;
   color: #E3EFFC;
-  max-width: 58ch;
+  line-height: 1.55;
 }
 
-.referral-banner .btn {
-  width: 100%;
+.referral-footer-tagline {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #D4E6FA;
+  text-align: center;
+  padding-top: 4px;
 }
 
 /* ==========================================================================
@@ -1404,8 +1496,17 @@ a {
     padding-inline: 28px;
   }
 
-  .tool-card {
-    padding: 28px;
+  .tool-shell {
+    padding: 32px;
+  }
+
+  .form-row-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .referral-card {
+    padding: 36px 32px;
   }
 
   .hero-actions {
@@ -1435,18 +1536,6 @@ a {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .referral-banner {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    padding: 32px 36px;
-  }
-
-  .referral-banner .btn {
-    width: auto;
-    flex-shrink: 0;
-  }
-
   .footer-grid {
     grid-template-columns: 1.3fr 1fr 1fr;
   }
@@ -1474,9 +1563,29 @@ a {
     padding-block: 76px;
   }
 
-  .tools-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .tool-shell {
+    grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.9fr);
+    gap: 32px;
+  }
+
+  .tool-summary-panel {
+    padding-top: 0;
+    padding-left: 28px;
+    border-top: 0;
+    border-left: 1px solid var(--border);
+    position: sticky;
+    top: calc(var(--header-height) + 20px);
+  }
+
+  .referral-body {
+    grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.85fr);
     gap: 28px;
+    align-items: stretch;
+  }
+
+  .referral-cta-box {
+    align-content: center;
+    padding: 28px 24px;
   }
 
   .services-grid {
