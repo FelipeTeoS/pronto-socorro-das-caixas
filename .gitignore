@@ -1,0 +1,7 @@
+# Arquivos brutos locais (o site usa apenas a pasta assets/)
+fotos/
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
+desktop.ini
