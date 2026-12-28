@@ -42,9 +42,16 @@
       );
     }
 
+    var emailWrapper = document.querySelector("[data-email-wrapper]");
     var emailLink = document.querySelector("[data-email-link]");
-    if (emailLink && config.emailContato) {
-      emailLink.setAttribute("href", "mailto:" + config.emailContato);
+    if (emailWrapper && emailLink) {
+      var email = String(config.emailContato || "").trim();
+      if (email && email !== "[EMAIL_CONTATO]") {
+        emailLink.setAttribute("href", "mailto:" + email);
+        emailWrapper.hidden = false;
+      } else {
+        emailWrapper.hidden = true;
+      }
     }
 
     var instagramWrapper = document.querySelector("[data-instagram-wrapper]");
@@ -94,21 +101,27 @@
 
   /* ========================================================================
      2. Ferramenta Unificada: Diagnóstico + Pré-Orçamento Rápido
+        O resultado permanece oculto até o cliente responder e clicar no botão.
      ======================================================================== */
   function initFerramentaUnificada() {
     var form = document.getElementById("form-ferramenta");
+    var resultPanel = document.getElementById("painel-resultado");
     var resultBox = document.getElementById("diagnostico-resultado");
     var badgeEl = document.getElementById("diag-badge");
     var titleEl = document.getElementById("diag-titulo");
     var textEl = document.getElementById("diag-texto");
     var previewEl = document.getElementById("quote-preview-text");
     var bairroInput = document.getElementById("input-bairro");
+    var errorEl = document.getElementById("erro-ultima-limpeza");
+    var submitBtn = document.getElementById("btn-calcular");
     var waBtn = document.getElementById("btn-ferramenta-wa");
     var waLabel = document.getElementById("btn-ferramenta-label");
 
-    if (!form || !resultBox || !badgeEl || !titleEl || !textEl || !previewEl || !waBtn || !waLabel) {
+    if (!form || !resultPanel || !resultBox || !badgeEl || !titleEl || !textEl || !previewEl || !waBtn || !waLabel) {
       return;
     }
+
+    var hasCalculated = false;
 
     var tempoLabels = {
       menos_6m: "Menos de 6 meses",
@@ -117,22 +130,47 @@
       nao_lembro: "Não lembro"
     };
 
-    function updateAll() {
+    var imovelTextoEm = {
+      "Residência": "residências",
+      "Comércio/Escola": "comércios e escolas",
+      "Condomínio": "condomínios"
+    };
+
+    function renderResult() {
       var tempoInput = form.querySelector('input[name="ultimaLimpeza"]:checked');
+      if (!tempoInput) {
+        if (errorEl) {
+          errorEl.hidden = false;
+        }
+        var firstRadio = form.querySelector('input[name="ultimaLimpeza"]');
+        if (firstRadio) {
+          firstRadio.focus();
+        }
+        return false;
+      }
+
+      if (errorEl) {
+        errorEl.hidden = true;
+      }
+
       var imovelInput = form.querySelector('input[name="tipoImovel"]:checked');
       var qtdInput = form.querySelector('input[name="qtdCaixas"]:checked');
       var capInput = form.querySelector('input[name="capacidade"]:checked');
       var sinalInputs = form.querySelectorAll('input[name="sinais"]:checked');
 
-      var tempo = tempoInput ? tempoInput.value : "menos_6m";
+      var tempo = tempoInput.value;
       var imovel = imovelInput ? imovelInput.value : "Residência";
       var qtd = qtdInput ? qtdInput.value : "1 caixa";
       var cap = capInput ? capInput.value : "1.000L";
       var bairro = bairroInput ? bairroInput.value.trim() : "";
 
       var sinais = [];
+      var precisaManutencao = false;
       sinalInputs.forEach(function (input) {
         sinais.push(input.value);
+        if (input.getAttribute("data-manutencao") === "true") {
+          precisaManutencao = true;
+        }
       });
 
       var status = "ok";
@@ -143,19 +181,25 @@
 
       if (sinais.length > 0) {
         status = "urgent";
-        badge = "Limpeza imediata";
-        titulo = "Atenção: recomendamos higienização o quanto antes";
+        badge = precisaManutencao ? "Limpeza + Manutenção" : "Limpeza imediata";
+        titulo = precisaManutencao
+          ? "Atenção: recomendamos inspeção, manutenção e higienização"
+          : "Atenção: recomendamos higienização o quanto antes";
+        var listaSinais = sinais.join(", ").toLowerCase();
         texto =
-          "Os sinais marcados (" +
-          sinais.join(", ").toLowerCase() +
-          ") indicam possível acúmulo de sedimentos, lodo ou falha na vedação. O ideal é inspecionar e higienizar imediatamente.";
+          (sinais.length === 1
+            ? "O sinal marcado (" + listaSinais + ") indica "
+            : "Os sinais marcados (" + listaSinais + ") indicam ") +
+          (precisaManutencao
+            ? "necessidade de reparo (como troca de boia, vedação ou correção de vazamento) junto com a higienização. Também fazemos a manutenção completa da sua caixa d'água."
+            : "possível acúmulo de sedimentos, lodo ou falha na vedação. O ideal é inspecionar e higienizar imediatamente.");
       } else if (tempo === "mais_1a" || tempo === "nao_lembro") {
         status = "urgent";
         badge = "Limpeza vencida";
         titulo = "Recomendação de limpeza imediata";
         texto =
           "O intervalo recomendado é de 6 meses. Após mais de 1 ano (ou sem registro da última limpeza), o reservatório acumula barro e limo que comprometem a qualidade da água em " +
-          imovel.toLowerCase() +
+          (imovelTextoEm[imovel] || imovel.toLowerCase()) +
           ".";
       } else if (tempo === "6_a_12m") {
         status = "warn";
@@ -164,7 +208,7 @@
         texto =
           "A recomendação padrão é limpar a cada 6 meses" +
           (imovel !== "Residência"
-            ? " — especialmente importante para " + imovel.toLowerCase() + " pelo maior volume de uso"
+            ? " — cuidado ainda mais importante para " + (imovelTextoEm[imovel] || imovel.toLowerCase()) + " devido ao maior volume de uso"
             : "") +
           ". Vale programar a higienização nos próximos dias para manter a água limpa.";
       }
@@ -176,32 +220,69 @@
       textEl.textContent = texto;
 
       previewEl.textContent =
-        imovel + " • " + qtd + " • " + cap + " • Bairro: " + (bairro || "a informar");
+        imovel +
+        " • " +
+        qtd +
+        " • " +
+        cap +
+        (precisaManutencao ? " • Com manutenção" : "") +
+        " • Bairro: " +
+        (bairro || "a informar");
 
       waLabel.textContent =
         status === "ok"
           ? "Agendar revisão ou pedir orçamento"
-          : "Enviar diagnóstico e pedir orçamento";
+          : precisaManutencao
+            ? "Pedir orçamento de limpeza e manutenção"
+            : "Enviar diagnóstico e pedir orçamento";
 
       var linhas = [
-        "Olá " + (config.responsavel || "Felipe") + "! Fiz o diagnóstico no site da " + (config.nome || "Pronto-Socorro das Caixas") + " e gostaria de um orçamento:",
+        "Olá, " + (config.responsavel || "Felipe") + "! Fiz o diagnóstico no site do " + (config.nome || "Pronto-Socorro das Caixas") + " e gostaria de um orçamento:",
         "- Status: " + badge,
         "- Última limpeza: " + (tempoLabels[tempo] || tempo),
         "- Tipo de imóvel: " + imovel,
         "- Quantidade: " + qtd,
         "- Capacidade aproximada: " + cap,
-        "- Sinais notados: " + (sinais.length > 0 ? sinais.join(", ") : "Nenhum"),
-        "- Bairro: " + (bairro || "Não informado")
+        "- Sinais/problemas: " + (sinais.length > 0 ? sinais.join(", ") : "Nenhum"),
+        "- Bairro: " + (bairro || "Não informado"),
+        "- Região: " + (config.cidadeRegiao || "Sorocaba e Região")
       ];
 
       waBtn.setAttribute("href", buildWhatsAppUrl(config.whatsappNumero, linhas.join("\n")));
+      resultPanel.hidden = false;
+
+      if (submitBtn) {
+        submitBtn.textContent = "Atualizar resultado";
+      }
+
+      return true;
     }
 
-    form.addEventListener("change", updateAll);
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var ok = renderResult();
+      if (ok) {
+        hasCalculated = true;
+        resultPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+
+    form.addEventListener("change", function () {
+      if (errorEl && form.querySelector('input[name="ultimaLimpeza"]:checked')) {
+        errorEl.hidden = true;
+      }
+      if (hasCalculated) {
+        renderResult();
+      }
+    });
+
     if (bairroInput) {
-      bairroInput.addEventListener("input", updateAll);
+      bairroInput.addEventListener("input", function () {
+        if (hasCalculated) {
+          renderResult();
+        }
+      });
     }
-    updateAll();
   }
 
   /* ========================================================================

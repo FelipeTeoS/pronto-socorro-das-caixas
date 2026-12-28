@@ -200,6 +200,16 @@ a {
   background-color: var(--whatsapp-hover);
 }
 
+.btn-royal {
+  background-color: var(--royal);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-royal:hover {
+  background-color: var(--royal-hover);
+}
+
 .btn-red {
   background-color: var(--red);
   color: #FFFFFF;
@@ -266,20 +276,16 @@ a {
 }
 
 .brand-logo-wrap {
-  width: 38px;
-  height: 38px;
+  display: inline-flex;
+  align-items: center;
   flex-shrink: 0;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 2px solid var(--gold);
-  background-color: var(--navy);
 }
 
 .brand-logo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 56%;
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(7, 37, 78, 0.14));
 }
 
 .brand-text {
@@ -441,15 +447,17 @@ a {
   margin-bottom: 14px;
 }
 
-.hero-card-logo {
-  width: 60px;
-  height: 60px;
+.hero-card-logo-wrap {
+  display: inline-flex;
+  align-items: center;
   flex-shrink: 0;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: 50% 56%;
-  border: 2px solid var(--gold);
-  background-color: var(--navy);
+}
+
+.hero-card-logo {
+  height: 76px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 8px rgba(7, 37, 78, 0.16));
 }
 
 .hero-card-badge {
@@ -547,6 +555,9 @@ a {
    3. Ferramenta Única: Diagnóstico + Pré-Orçamento Rápido
    ========================================================================== */
 .tool-shell {
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-top: 4px solid var(--royal);
@@ -563,11 +574,37 @@ a {
   gap: 18px;
 }
 
+.label-required {
+  color: var(--red);
+}
+
+.form-error {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--red);
+}
+
 .tool-summary-panel {
   display: grid;
   gap: 14px;
-  padding-top: 20px;
+  padding-top: 22px;
   border-top: 1px solid var(--border);
+  animation: fadeSlideIn 220ms ease;
+}
+
+.tool-summary-panel[hidden] {
+  display: none;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .tool-summary-panel .diag-result {
@@ -835,6 +872,11 @@ a {
   align-items: center;
   justify-content: center;
   margin-bottom: 16px;
+}
+
+.card-icon-red {
+  background-color: var(--red-soft);
+  color: var(--red);
 }
 
 .service-card h3 {
@@ -1390,15 +1432,17 @@ a {
   margin-bottom: 10px;
 }
 
-.footer-logo {
-  width: 46px;
-  height: 46px;
+.footer-logo-wrap {
+  display: inline-flex;
+  align-items: center;
   flex-shrink: 0;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: 50% 56%;
-  border: 2px solid var(--gold);
-  background-color: var(--navy);
+}
+
+.footer-logo {
+  height: 58px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.28));
 }
 
 .footer-title {
@@ -1498,9 +1542,8 @@ a {
     gap: 10px;
   }
 
-  .brand-logo-wrap {
-    width: 42px;
-    height: 42px;
+  .brand-logo {
+    height: 48px;
   }
 
   .brand-name {
@@ -1550,6 +1593,10 @@ a {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .steps-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1589,20 +1636,6 @@ a {
     padding-block: 76px;
   }
 
-  .tool-shell {
-    grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.9fr);
-    gap: 32px;
-  }
-
-  .tool-summary-panel {
-    padding-top: 0;
-    padding-left: 28px;
-    border-top: 0;
-    border-left: 1px solid var(--border);
-    position: sticky;
-    top: calc(var(--header-height) + 20px);
-  }
-
   .referral-body {
     grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.85fr);
     gap: 28px;
@@ -1615,7 +1648,7 @@ a {
   }
 
   .services-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 22px;
   }
 
